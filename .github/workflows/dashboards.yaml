@@ -13,6 +13,10 @@ on:
     paths:
       - 'dashboards/**'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
